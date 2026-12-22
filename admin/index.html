@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Backoffice · Ricardo Sousa</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#fbfaf7;--surface:#fff;--fg:#171717;--muted:#6b6558;--accent:#beaf87;--accent-strong:#947e4d;--line:rgba(40,32,20,.14);--danger:#b4442c;--ok:#2f7a4d;--font:"Manrope",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/22px var(--font);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent-strong);outline-offset:2px;border-radius:4px}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:transparent;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--accent-strong);color:var(--accent-strong)}
+.btn[disabled]{opacity:.55;cursor:default}
+.btn-primary{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.btn-primary:hover{background:var(--accent-strong);border-color:var(--accent-strong);color:#fff}
+.btn-gold{background:var(--accent);border-color:var(--accent);color:#171717}
+.btn-gold:hover{background:var(--accent-strong);border-color:var(--accent-strong);color:#fff}
+.btn-danger:hover{border-color:var(--danger);color:var(--danger)}
+.btn-sm{padding:5px 10px;font-size:13px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+
+/* login */
+.center{min-height:100vh;display:grid;place-items:center;padding:16px}
+.login{width:100%;max-width:400px;display:flex;flex-direction:column;gap:16px}
+.login img{height:64px;width:auto;margin:0 auto;filter:brightness(0)}
+.login h1{font-size:22px;line-height:28px;font-weight:600;text-align:center}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:13px;font-weight:600}
+.field input,.field select,.field textarea{width:100%;background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent-strong)}
+.hint{font-size:12px;color:var(--muted)}
+.msg{font-size:13px;font-weight:500;padding:8px 12px;border-radius:8px}
+.msg.err{background:#b4442c18;color:var(--danger)}
+.msg.ok{background:#2f7a4d18;color:var(--ok)}
+.link{background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:13px}
+
+/* app */
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:960px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top-in strong{font-size:16px;margin-right:auto}
+main{max-width:960px;margin:0 auto;padding:24px 16px 80px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.tab{background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px;font-weight:600;cursor:pointer;color:var(--muted);margin-bottom:-1px}
+.tab[aria-selected="true"]{color:var(--fg);border-color:var(--accent-strong)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.bar h2{font-size:20px;line-height:28px;font-weight:600}
+.list{display:flex;flex-direction:column;gap:10px}
+.row{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.row.off{opacity:.62}
+.thumb{width:72px;height:54px;border-radius:8px;background:color-mix(in srgb,var(--accent) 18%,#fff);overflow:hidden;display:grid;place-items:center;color:var(--accent-strong);font-size:11px}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.row-main{min-width:0}
+.row-title{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row-sub{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:1px 7px;border-radius:99px;border:1px solid var(--line);color:var(--muted);margin-left:6px;vertical-align:1px}
+.actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.quote-row{grid-template-columns:1fr auto}
+.empty{padding:32px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+@media (max-width:640px){.row{grid-template-columns:56px 1fr}.quote-row{grid-template-columns:1fr}.thumb{width:56px;height:44px}.actions{grid-column:1/-1;justify-content:flex-start}}
+
+dialog{border:1px solid var(--line);border-radius:20px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 24px);background:var(--surface);color:var(--fg)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog form{display:flex;flex-direction:column;gap:16px;padding:24px;overflow:auto;max-height:calc(100vh - 26px)}
+dialog h3{font-size:18px;line-height:24px;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.two{grid-template-columns:1fr}}
+.photo-box{display:flex;gap:12px;align-items:center}
+.photo-box .thumb{width:96px;height:72px;flex:none}
+.check{display:flex;gap:8px;align-items:center;font-weight:500}
+.dlg-actions{display:flex;justify-content:flex-end;gap:8px;padding-top:4px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;z-index:50;max-width:calc(100vw - 24px)}
+.toast.err{background:var(--danger);color:#fff}
+</style>
+</head>
+<body>
+
+<!-- A carregar -->
+<div class="center" id="vLoading"><p class="muted">A carregar…</p></div>
+
+<!-- Login -->
+<div class="center" id="vLogin" hidden>
+  <form class="card login" id="loginForm" novalidate>
+    <img src="../assets/wise-logo-nav.png" alt="Wise Real Estate">
+    <h1>Backoffice</h1>
+    <div class="field"><label for="lEmail">Email</label><input id="lEmail" type="email" autocomplete="username" required></div>
+    <div class="field"><label for="lPass">Palavra-passe</label><input id="lPass" type="password" autocomplete="current-password" required></div>
+    <p class="msg err" id="lErr" hidden></p>
+    <p class="msg ok" id="lOk" hidden></p>
+    <button class="btn btn-primary" type="submit" id="lBtn">Entrar</button>
+    <button class="link" type="button" id="lForgot">Esqueci-me da palavra-passe</button>
+  </form>
+</div>
+
+<!-- Nova palavra-passe (recuperação) -->
+<div class="center" id="vRecover" hidden>
+  <form class="card login" id="recoverForm" novalidate>
+    <h1>Definir nova palavra-passe</h1>
+    <div class="field"><label for="rPass">Nova palavra-passe</label><input id="rPass" type="password" autocomplete="new-password" minlength="8" required><span class="hint">Mínimo 8 caracteres.</span></div>
+    <p class="msg err" id="rErr" hidden></p>
+    <button class="btn btn-primary" type="submit" id="rBtn">Guardar</button>
+  </form>
+</div>
+
+<!-- Sem permissão -->
+<div class="center" id="vDenied" hidden>
+  <div class="card login">
+    <h1>Sem permissão</h1>
+    <p class="muted" style="text-align:center">Esta conta não tem acesso ao backoffice.</p>
+    <button class="btn" type="button" id="deniedOut">Terminar sessão</button>
+  </div>
+</div>
+
+<!-- App -->
+<div id="vApp" hidden>
+  <header class="top"><div class="top-in">
+    <strong>Backoffice · Ricardo Sousa</strong>
+    <a class="btn btn-sm" href="../" target="_blank" rel="noopener">Ver site</a>
+    <button class="btn btn-sm" type="button" id="logout">Terminar sessão</button>
+  </div></header>
+  <main>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tabImoveis" aria-selected="true">Imóveis</button>
+      <button class="tab" role="tab" id="tabTest" aria-selected="false">Testemunhos</button>
+    </div>
+    <section id="pImoveis">
+      <div class="bar"><h2>Imóveis em destaque</h2><button class="btn btn-gold" type="button" id="newImovel">+ Novo imóvel</button></div>
+      <p class="hint" style="margin-bottom:12px">A ordem aqui é a ordem no site. Imóveis ocultos não aparecem no site.</p>
+      <div class="list" id="listImoveis"></div>
+    </section>
+    <section id="pTest" hidden>
+      <div class="bar"><h2>Testemunhos de clientes</h2><button class="btn btn-gold" type="button" id="newTest">+ Novo testemunho</button></div>
+      <p class="hint" style="margin-bottom:12px">Só publique testemunhos com autorização do cliente. A secção fica escondida enquanto não houver testemunhos visíveis.</p>
+      <div class="list" id="listTest"></div>
+    </section>
+  </main>
+</div>
+
+<!-- Formulário: imóvel -->
+<dialog id="dImovel">
+  <form id="fImovel" novalidate>
+    <h3 id="dImovelTitle">Novo imóvel</h3>
+    <div class="field"><label for="iTitulo">Título</label><input id="iTitulo" maxlength="160" required placeholder="Moradia T3 com jardim, Lagos da Beira"></div>
+    <div class="two">
+      <div class="field"><label for="iTipo">Tipo</label>
+        <select id="iTipo"><option>Moradia</option><option>Apartamento</option><option>Terreno</option><option>Quinta</option><option>Prédio</option><option>Loja</option><option>Outro</option></select></div>
+      <div class="field"><label for="iOp">Operação</label>
+        <select id="iOp"><option>Venda</option><option>Arrendamento</option></select></div>
+    </div>
+    <div class="two">
+      <div class="field"><label for="iLoc">Localidade</label><input id="iLoc" maxlength="120" required placeholder="Oliveira do Hospital, Coimbra"></div>
+      <div class="field"><label for="iPreco">Preço (€)</label><input id="iPreco" type="number" min="0" step="1" inputmode="numeric" placeholder="165000"><span class="hint">Vazio mostra "Preço sob consulta".</span></div>
+    </div>
+    <div class="field"><label for="iUrl">Link do anúncio</label><input id="iUrl" type="url" placeholder="https://www.wise.pt/..."><span class="hint">Vazio leva para a página do Ricardo na Wise.</span></div>
+    <div class="field"><label>Foto</label>
+      <div class="photo-box">
+        <div class="thumb" id="iThumb">sem foto</div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <input id="iFoto" type="file" accept="image/jpeg,image/png,image/webp">
+          <button class="link" type="button" id="iFotoRm" hidden>Remover foto</button>
+          <span class="hint">JPG, PNG ou WebP. É redimensionada automaticamente.</span>
+        </div>
+      </div>
+    </div>
+    <label class="check"><input id="iAtivo" type="checkbox" checked> Visível no site</label>
+    <p class="msg err" id="iErr" hidden></p>
+    <div class="dlg-actions"><button class="btn" type="button" data-close>Cancelar</button><button class="btn btn-primary" type="submit" id="iSave">Guardar</button></div>
+  </form>
+</dialog>
+
+<!-- Formulário: testemunho -->
+<dialog id="dTest">
+  <form id="fTest" novalidate>
+    <h3 id="dTestTitle">Novo testemunho</h3>
+    <div class="field"><label for="tTexto">Testemunho</label><textarea id="tTexto" rows="5" maxlength="1000" required></textarea></div>
+    <div class="two">
+      <div class="field"><label for="tNome">Nome</label><input id="tNome" maxlength="120" required placeholder="Maria Silva"></div>
+      <div class="field"><label for="tLoc">Localidade (opcional)</label><input id="tLoc" maxlength="120" placeholder="Tábua"></div>
+    </div>
+    <label class="check"><input id="tAtivo" type="checkbox" checked> Visível no site</label>
+    <p class="msg err" id="tErr" hidden></p>
+    <div class="dlg-actions"><button class="btn" type="button" data-close>Cancelar</button><button class="btn btn-primary" type="submit" id="tSave">Guardar</button></div>
+  </form>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
+<script>
+(function(){
+  var SB_URL='https://sateojwfeoxreqxjwugn.supabase.co', SB_KEY='sb_publishable_NSB3YsiqR5RsAgxKMGnVfg_Nr1O5Wr5', BUCKET='imoveis';
+  var sb = supabase.createClient(SB_URL, SB_KEY);
+  var $ = function(id){ return document.getElementById(id); };
+  var views = ['vLoading','vLogin','vRecover','vDenied','vApp'];
+  function show(id){ views.forEach(function(v){ $(v).hidden = v!==id; }); }
+  function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+  function msg(node, text){ node.textContent=text||''; node.hidden=!text; }
+  var toastT;
+  function toast(text, err){ var t=el('div','toast'+(err?' err':''),text); document.body.appendChild(t); clearTimeout(toastT); toastT=setTimeout(function(){ t.remove(); }, 3500); setTimeout(function(){ t.remove(); }, 3600); }
+  function pubUrl(path){ return SB_URL+'/storage/v1/object/public/'+BUCKET+'/'+encodeURIComponent(path); }
+  function eur(n){ return n==null ? 'Preço sob consulta' : new Intl.NumberFormat('pt-PT',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n); }
+  function friendly(e){
+    var m=(e&&e.message)||String(e);
+    if(/Invalid login/i.test(m)) return 'Email ou palavra-passe incorretos.';
+    if(/row-level security|permission denied/i.test(m)) return 'Sem permissão para esta operação.';
+    return m;
+  }
+
+  /* ---------- Sessão ---------- */
+  var recovering = false;
+  function boot(){
+    sb.auth.getSession().then(function(r){
+      if(recovering) return;
+      if(!r.data.session){ show('vLogin'); return; }
+      checkAdmin();
+    });
+  }
+  function checkAdmin(){
+    sb.rpc('is_admin').then(function(r){
+      if(r.data===true){ show('vApp'); loadAll(); } else { show('vDenied'); }
+    });
+  }
+  sb.auth.onAuthStateChange(function(ev){
+    if(ev==='PASSWORD_RECOVERY'){ recovering=true; show('vRecover'); }
+    if(ev==='SIGNED_OUT'){ show('vLogin'); }
+  });
+  $('loginForm').addEventListener('submit', function(e){
+    e.preventDefault(); msg($('lErr')); msg($('lOk'));
+    var email=$('lEmail').value.trim(), pass=$('lPass').value;
+    if(!email||!pass){ msg($('lErr'),'Indique o email e a palavra-passe.'); return; }
+    $('lBtn').disabled=true;
+    sb.auth.signInWithPassword({email:email,password:pass}).then(function(r){
+      $('lBtn').disabled=false;
+      if(r.error){ msg($('lErr'), friendly(r.error)); return; }
+      $('lPass').value=''; checkAdmin();
+    });
+  });
+  $('lForgot').addEventListener('click', function(){
+    msg($('lErr')); msg($('lOk'));
+    var email=$('lEmail').value.trim();
+    if(!email){ msg($('lErr'),'Escreva o seu email acima e clique de novo.'); return; }
+    sb.auth.resetPasswordForEmail(email,{redirectTo: location.origin+location.pathname}).then(function(r){
+      if(r.error){ msg($('lErr'), friendly(r.error)); return; }
+      msg($('lOk'),'Se o email existir, enviámos um link para definir nova palavra-passe.');
+    });
+  });
+  $('recoverForm').addEventListener('submit', function(e){
+    e.preventDefault(); msg($('rErr'));
+    var p=$('rPass').value;
+    if(p.length<8){ msg($('rErr'),'A palavra-passe precisa de pelo menos 8 caracteres.'); return; }
+    $('rBtn').disabled=true;
+    sb.auth.updateUser({password:p}).then(function(r){
+      $('rBtn').disabled=false;
+      if(r.error){ msg($('rErr'), friendly(r.error)); return; }
+      recovering=false; $('rPass').value=''; history.replaceState(null,'',location.pathname); checkAdmin();
+    });
+  });
+  function out(){ sb.auth.signOut(); }
+  $('logout').addEventListener('click', out); $('deniedOut').addEventListener('click', out);
+
+  /* ---------- Separadores ---------- */
+  function tab(which){
+    var im = which==='imoveis';
+    $('tabImoveis').setAttribute('aria-selected', im); $('tabTest').setAttribute('aria-selected', !im);
+    $('pImoveis').hidden=!im; $('pTest').hidden=im;
+  }
+  $('tabImoveis').addEventListener('click', function(){ tab('imoveis'); });
+  $('tabTest').addEventListener('click', function(){ tab('test'); });
+
+  /* ---------- Dados ---------- */
+  var imoveis=[], testemunhos=[];
+  var ORDER=function(q){ return q.order('ordem',{ascending:true}).order('created_at',{ascending:false}); };
+  function loadAll(){ loadImoveis(); loadTest(); }
+  function loadImoveis(){
+    return ORDER(sb.from('imoveis').select('*')).then(function(r){
+      if(r.error){ toast(friendly(r.error),true); return; }
+      imoveis=r.data; renderImoveis();
+    });
+  }
+  function loadTest(){
+    return ORDER(sb.from('testemunhos').select('*')).then(function(r){
+      if(r.error){ toast(friendly(r.error),true); return; }
+      testemunhos=r.data; renderTest();
+    });
+  }
+  function renumber(table, list, from, to){
+    var item=list.splice(from,1)[0]; list.splice(to,0,item);
+    return Promise.all(list.map(function(it,i){
+      if(it.ordem===i) return null;
+      return sb.from(table).update({ordem:i}).eq('id',it.id);
+    }).filter(Boolean)).then(function(rs){
+      var bad=rs.find(function(x){ return x.error; });
+      if(bad) toast(friendly(bad.error),true);
+    });
+  }
+  function minOrdem(list){ return list.length ? Math.min.apply(null, list.map(function(x){ return x.ordem; })) - 1 : 0; }
+
+  /* ---------- Imóveis: lista ---------- */
+  function renderImoveis(){
+    var box=$('listImoveis'); box.textContent='';
+    if(!imoveis.length){ box.appendChild(el('div','empty','Ainda não há imóveis. Clique em "Novo imóvel".')); return; }
+    imoveis.forEach(function(p,i){
+      var r=el('div','row'+(p.ativo?'':' off'));
+      var th=el('div','thumb');
+      if(p.foto_path){ var im=document.createElement('img'); im.src=pubUrl(p.foto_path); im.alt=''; im.loading='lazy'; th.appendChild(im); } else th.textContent='sem foto';
+      var main=el('div','row-main'); var t=el('div','row-title',p.titulo); if(!p.ativo) t.appendChild(el('span','badge','Oculto'));
+      main.appendChild(t); main.appendChild(el('div','row-sub',[p.tipo,p.operacao,p.localidade,eur(p.preco)].join(' · ')));
+      var a=el('div','actions');
+      a.appendChild(btn('↑',function(){ move('imoveis',imoveis,i,i-1); },i===0,'Subir'));
+      a.appendChild(btn('↓',function(){ move('imoveis',imoveis,i,i+1); },i===imoveis.length-1,'Descer'));
+      a.appendChild(btn('Editar',function(){ openImovel(p); }));
+      a.appendChild(btn(p.ativo?'Ocultar':'Mostrar',function(){ toggle('imoveis',p,loadImoveis); }));
+      a.appendChild(btn('Apagar',function(){ delImovel(p); },false,null,'btn-danger'));
+      r.appendChild(th); r.appendChild(main); r.appendChild(a); box.appendChild(r);
+    });
+  }
+  function btn(label, fn, disabled, aria, extra){
+    var b=el('button','btn btn-sm'+(extra?' '+extra:''),label); b.type='button'; b.disabled=!!disabled; if(aria) b.setAttribute('aria-label',aria); b.addEventListener('click',fn); return b;
+  }
+  function move(table,list,from,to){
+    if(to<0||to>=list.length) return;
+    renumber(table,list,from,to).then(table==='imoveis'?loadImoveis:loadTest);
+  }
+  function toggle(table,item,reload){
+    sb.from(table).update({ativo:!item.ativo}).eq('id',item.id).then(function(r){
+      if(r.error) toast(friendly(r.error),true); else toast(item.ativo?'Ocultado do site.':'Visível no site.');
+      reload();
+    });
+  }
+  function delImovel(p){
+    if(!confirm('Apagar "'+p.titulo+'"? Esta ação não pode ser desfeita.')) return;
+    sb.from('imoveis').delete().eq('id',p.id).then(function(r){
+      if(r.error){ toast(friendly(r.error),true); return; }
+      if(p.foto_path) sb.storage.from(BUCKET).remove([p.foto_path]);
+      toast('Imóvel apagado.'); loadImoveis();
+    });
+  }
+
+  /* ---------- Imóveis: formulário ---------- */
+  var editing=null, newFile=null, removePhoto=false;
+  var dI=$('dImovel');
+  function setThumb(src){
+    var th=$('iThumb'); th.textContent='';
+    if(src){ var im=document.createElement('img'); im.src=src; im.alt=''; th.appendChild(im); $('iFotoRm').hidden=false; } else { th.textContent='sem foto'; $('iFotoRm').hidden=true; }
+  }
+  function openImovel(p){
+    editing=p||null; newFile=null; removePhoto=false; msg($('iErr'));
+    $('dImovelTitle').textContent=p?'Editar imóvel':'Novo imóvel';
+    $('iTitulo').value=p?p.titulo:''; $('iTipo').value=p?p.tipo:'Moradia'; $('iOp').value=p?p.operacao:'Venda';
+    $('iLoc').value=p?p.localidade:''; $('iPreco').value=p&&p.preco!=null?Math.round(p.preco):''; $('iUrl').value=p&&p.url?p.url:'';
+    $('iAtivo').checked=p?p.ativo:true; $('iFoto').value='';
+    setThumb(p&&p.foto_path?pubUrl(p.foto_path):null);
+    dI.showModal();
+  }
+  $('newImovel').addEventListener('click', function(){ openImovel(null); });
+  $('iFoto').addEventListener('change', function(){
+    var f=this.files[0]; if(!f) return;
+    if(!/^image\/(jpeg|png|webp)$/.test(f.type)){ msg($('iErr'),'Use uma imagem JPG, PNG ou WebP.'); this.value=''; return; }
+    msg($('iErr')); newFile=f; removePhoto=false; setThumb(URL.createObjectURL(f));
+  });
+  $('iFotoRm').addEventListener('click', function(){ newFile=null; removePhoto=true; $('iFoto').value=''; setThumb(null); });
+
+  function resize(file){
+    return new Promise(function(res,rej){
+      var img=new Image(), u=URL.createObjectURL(file);
+      img.onload=function(){
+        var max=1600, k=Math.min(1,max/Math.max(img.width,img.height));
+        var c=document.createElement('canvas'); c.width=Math.round(img.width*k); c.height=Math.round(img.height*k);
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(u);
+        c.toBlob(function(b){
+          if(b&&b.type==='image/webp') return res({blob:b,ext:'webp',type:'image/webp'});
+          c.toBlob(function(j){ j?res({blob:j,ext:'jpg',type:'image/jpeg'}):rej(new Error('Não foi possível processar a imagem.')); },'image/jpeg',0.85);
+        },'image/webp',0.82);
+      };
+      img.onerror=function(){ rej(new Error('Imagem inválida.')); };
+      img.src=u;
+    });
+  }
+  $('fImovel').addEventListener('submit', function(e){
+    e.preventDefault(); msg($('iErr'));
+    var titulo=$('iTitulo').value.trim(), loc=$('iLoc').value.trim(), url=$('iUrl').value.trim(), precoV=$('iPreco').value.trim();
+    if(titulo.length<3){ msg($('iErr'),'Indique o título.'); return; }
+    if(loc.length<2){ msg($('iErr'),'Indique a localidade.'); return; }
+    if(url && !/^https?:\/\//i.test(url)){ msg($('iErr'),'O link tem de começar por http:// ou https://'); return; }
+    var preco = precoV==='' ? null : Number(precoV);
+    if(preco!==null && (!isFinite(preco)||preco<0)){ msg($('iErr'),'Preço inválido.'); return; }
+    var row={titulo:titulo,tipo:$('iTipo').value,operacao:$('iOp').value,localidade:loc,preco:preco,url:url||null,ativo:$('iAtivo').checked};
+    var oldPath=editing&&editing.foto_path, uploaded=null;
+    $('iSave').disabled=true; $('iSave').textContent='A guardar…';
+    var step=Promise.resolve();
+    if(newFile){
+      step=resize(newFile).then(function(o){
+        var path=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(36).slice(2))+'.'+o.ext;
+        return sb.storage.from(BUCKET).upload(path,o.blob,{contentType:o.type,cacheControl:'31536000'}).then(function(r){
+          if(r.error) throw r.error; uploaded=path; row.foto_path=path;
+        });
+      });
+    } else if(removePhoto){ row.foto_path=null; }
+    step.then(function(){
+      if(editing) return sb.from('imoveis').update(row).eq('id',editing.id);
+      row.ordem=minOrdem(imoveis); return sb.from('imoveis').insert(row);
+    }).then(function(r){
+      if(r.error) throw r.error;
+      if(oldPath && (newFile||removePhoto)) sb.storage.from(BUCKET).remove([oldPath]);
+      dI.close(); toast('Imóvel guardado.'); loadImoveis();
+    }).catch(function(err){
+      if(uploaded) sb.storage.from(BUCKET).remove([uploaded]);
+      msg($('iErr'), friendly(err));
+    }).then(function(){ $('iSave').disabled=false; $('iSave').textContent='Guardar'; });
+  });
+
+  /* ---------- Testemunhos ---------- */
+  function renderTest(){
+    var box=$('listTest'); box.textContent='';
+    if(!testemunhos.length){ box.appendChild(el('div','empty','Ainda não há testemunhos. Clique em "Novo testemunho".')); return; }
+    testemunhos.forEach(function(t,i){
+      var r=el('div','row quote-row'+(t.ativo?'':' off'));
+      var main=el('div','row-main');
+      var h=el('div','row-title',t.nome+(t.localidade?', '+t.localidade:'')); if(!t.ativo) h.appendChild(el('span','badge','Oculto'));
+      var q=el('div','row-sub','“'+t.texto+'”'); q.style.whiteSpace='normal';
+      main.appendChild(h); main.appendChild(q);
+      var a=el('div','actions');
+      a.appendChild(btn('↑',function(){ move('testemunhos',testemunhos,i,i-1); },i===0,'Subir'));
+      a.appendChild(btn('↓',function(){ move('testemunhos',testemunhos,i,i+1); },i===testemunhos.length-1,'Descer'));
+      a.appendChild(btn('Editar',function(){ openTest(t); }));
+      a.appendChild(btn(t.ativo?'Ocultar':'Mostrar',function(){ toggle('testemunhos',t,loadTest); }));
+      a.appendChild(btn('Apagar',function(){ delTest(t); },false,null,'btn-danger'));
+      r.appendChild(main); r.appendChild(a); box.appendChild(r);
+    });
+  }
+  var editingT=null, dT=$('dTest');
+  function openTest(t){
+    editingT=t||null; msg($('tErr'));
+    $('dTestTitle').textContent=t?'Editar testemunho':'Novo testemunho';
+    $('tTexto').value=t?t.texto:''; $('tNome').value=t?t.nome:''; $('tLoc').value=t&&t.localidade?t.localidade:''; $('tAtivo').checked=t?t.ativo:true;
+    dT.showModal();
+  }
+  $('newTest').addEventListener('click', function(){ openTest(null); });
+  function delTest(t){
+    if(!confirm('Apagar o testemunho de "'+t.nome+'"? Esta ação não pode ser desfeita.')) return;
+    sb.from('testemunhos').delete().eq('id',t.id).then(function(r){
+      if(r.error){ toast(friendly(r.error),true); return; } toast('Testemunho apagado.'); loadTest();
+    });
+  }
+  $('fTest').addEventListener('submit', function(e){
+    e.preventDefault(); msg($('tErr'));
+    var texto=$('tTexto').value.trim(), nome=$('tNome').value.trim(), loc=$('tLoc').value.trim();
+    if(texto.length<10){ msg($('tErr'),'O testemunho é demasiado curto.'); return; }
+    if(nome.length<2){ msg($('tErr'),'Indique o nome.'); return; }
+    var row={texto:texto,nome:nome,localidade:loc||null,ativo:$('tAtivo').checked};
+    $('tSave').disabled=true;
+    var q;
+    if(editingT) q=sb.from('testemunhos').update(row).eq('id',editingT.id);
+    else { row.ordem=minOrdem(testemunhos); q=sb.from('testemunhos').insert(row); }
+    q.then(function(r){
+      $('tSave').disabled=false;
+      if(r.error){ msg($('tErr'),friendly(r.error)); return; }
+      dT.close(); toast('Testemunho guardado.'); loadTest();
+    });
+  });
+
+  /* fechar diálogos */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-close]'), function(b){ b.addEventListener('click', function(){ b.closest('dialog').close(); }); });
+
+  boot();
+})();
+</script>
+</body>
+</html>

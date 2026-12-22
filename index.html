@@ -218,6 +218,9 @@ section{padding-block:var(--s-800)}
 .prop:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
 .prop .photo{aspect-ratio:4/3;background:color-mix(in srgb,var(--accent) 18%,var(--surface));display:grid;place-items:center;color:var(--accent-strong);gap:var(--s-50);text-align:center;padding:var(--s-200)}
 .prop .photo svg{width:28px;height:28px}
+.prop .photo.has-img{padding:0;display:block}
+.prop .photo.has-img img{width:100%;height:100%;object-fit:cover}
+#propsEmpty{padding-top:var(--s-400)}
 .prop .body{padding:var(--s-200);display:flex;flex-direction:column;gap:var(--s-75);flex:1}
 .prop .tags{display:flex;justify-content:space-between;align-items:center;gap:var(--s-75)}
 .pill{display:inline-flex;padding:var(--s-25) var(--s-75);border-radius:999px;border:1px solid var(--accent);color:var(--accent-strong);font-size:12px;line-height:16px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
@@ -465,48 +468,8 @@ footer{border-top:1px solid var(--line);padding-block:var(--s-600) var(--s-400)}
       <a class="btn btn-ghost button-md" href="https://www.wise.pt/agentes/ricardo-sousa/76" target="_blank" rel="noopener">Ver todos os imóveis
         <svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"><path d="M216 104V40h-64M216 40L120 136M184 136v72a8 8 0 0 1-8 8H48a8 8 0 0 1-8-8V80a8 8 0 0 1 8-8h72"/></svg></a>
     </div>
-    <div class="props">
-      <article class="prop reveal">
-        <div class="photo"><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><rect x="32" y="48" width="192" height="160" rx="8"/><path d="M32 176l56-56 48 48 32-32 56 56"/><circle cx="164" cy="92" r="14"/></svg><span class="caption-4">{{foto do imóvel}}</span></div>
-        <div class="body">
-          <div class="tags"><span class="pill">Quinta</span><span class="caption-5 muted">Venda</span></div>
-          <h3 class="title-2">Quinta com moradia T7, Santo Amaro, Midões</h3>
-          <span class="loc caption-2"><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16"><path d="M128 232s80-64 80-128a80 80 0 0 0-160 0c0 64 80 128 80 128Z"/><circle cx="128" cy="104" r="28"/></svg>Tábua, Coimbra</span>
-          <span class="price">575 000 €</span>
-          <a class="more" href="https://www.wise.pt/agentes/ricardo-sousa/76" target="_blank" rel="noopener">Ver imóvel <svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"><path d="M40 128h176M144 56l72 72-72 72"/></svg></a>
-        </div>
-      </article>
-      <article class="prop reveal">
-        <div class="photo"><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><rect x="32" y="48" width="192" height="160" rx="8"/><path d="M32 176l56-56 48 48 32-32 56 56"/><circle cx="164" cy="92" r="14"/></svg><span class="caption-4">{{foto do imóvel}}</span></div>
-        <div class="body">
-          <div class="tags"><span class="pill">Moradia</span><span class="caption-5 muted">Venda</span></div>
-          <h3 class="title-2">Moradia em Sandomil, Seia</h3>
-          <span class="loc caption-2"><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16"><path d="M128 232s80-64 80-128a80 80 0 0 0-160 0c0 64 80 128 80 128Z"/><circle cx="128" cy="104" r="28"/></svg>Seia, Guarda</span>
-          <span class="price">350 000 €</span>
-          <a class="more" href="https://www.wise.pt/agentes/ricardo-sousa/76" target="_blank" rel="noopener">Ver imóvel <svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"><path d="M40 128h176M144 56l72 72-72 72"/></svg></a>
-        </div>
-      </article>
-      <article class="prop reveal">
-        <div class="photo"><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><rect x="32" y="48" width="192" height="160" rx="8"/><path d="M32 176l56-56 48 48 32-32 56 56"/><circle cx="164" cy="92" r="14"/></svg><span class="caption-4">{{foto do imóvel}}</span></div>
-        <div class="body">
-          <div class="tags"><span class="pill">Moradia</span><span class="caption-5 muted">Venda</span></div>
-          <h3 class="title-2">Moradia em remodelação, Nogueira do Cravo</h3>
-          <span class="loc caption-2"><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16"><path d="M128 232s80-64 80-128a80 80 0 0 0-160 0c0 64 80 128 80 128Z"/><circle cx="128" cy="104" r="28"/></svg>Oliveira do Hospital, Coimbra</span>
-          <span class="price">248 500 €</span>
-          <a class="more" href="https://www.wise.pt/agentes/ricardo-sousa/76" target="_blank" rel="noopener">Ver imóvel <svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"><path d="M40 128h176M144 56l72 72-72 72"/></svg></a>
-        </div>
-      </article>
-      <article class="prop reveal">
-        <div class="photo"><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><rect x="32" y="48" width="192" height="160" rx="8"/><path d="M32 176l56-56 48 48 32-32 56 56"/><circle cx="164" cy="92" r="14"/></svg><span class="caption-4">{{foto do imóvel}}</span></div>
-        <div class="body">
-          <div class="tags"><span class="pill">Moradia</span><span class="caption-5 muted">Venda</span></div>
-          <h3 class="title-2">Moradia em Oliveira do Hospital</h3>
-          <span class="loc caption-2"><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16"><path d="M128 232s80-64 80-128a80 80 0 0 0-160 0c0 64 80 128 80 128Z"/><circle cx="128" cy="104" r="28"/></svg>Oliveira do Hospital, Coimbra</span>
-          <span class="price">165 000 €</span>
-          <a class="more" href="https://www.wise.pt/agentes/ricardo-sousa/76" target="_blank" rel="noopener">Ver imóvel <svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"><path d="M40 128h176M144 56l72 72-72 72"/></svg></a>
-        </div>
-      </article>
-    </div>
+    <div class="props" id="props" aria-live="polite"></div>
+    <p class="body-3 muted" id="propsEmpty" hidden>De momento não há imóveis em destaque aqui. Veja o catálogo completo na <a href="https://www.wise.pt/agentes/ricardo-sousa/76" target="_blank" rel="noopener">Wise Real Estate</a>.</p>
   </div>
 </section>
 
@@ -520,23 +483,7 @@ footer{border-top:1px solid var(--line);padding-block:var(--s-600) var(--s-400)}
         <p class="body-6">Reconhecimento do trabalho do Ricardo Sousa como consultor imobiliário na Wise Real Estate de Oliveira do Hospital.</p>
       </div>
     </div>
-    <div class="quotes">
-      <article class="quote reveal">
-        <span class="mark" aria-hidden="true">“</span>
-        <p class="body-3"><span class="placeholder">{{testemunho de cliente 1}}</span></p>
-        <span class="title-4"><span class="placeholder">{{nome, localidade}}</span></span>
-      </article>
-      <article class="quote reveal">
-        <span class="mark" aria-hidden="true">“</span>
-        <p class="body-3"><span class="placeholder">{{testemunho de cliente 2}}</span></p>
-        <span class="title-4"><span class="placeholder">{{nome, localidade}}</span></span>
-      </article>
-      <article class="quote reveal">
-        <span class="mark" aria-hidden="true">“</span>
-        <p class="body-3"><span class="placeholder">{{testemunho de cliente 3}}</span></p>
-        <span class="title-4"><span class="placeholder">{{nome, localidade}}</span></span>
-      </article>
-    </div>
+    <div class="quotes" id="quotes" hidden></div>
   </div>
 </section>
 
@@ -732,6 +679,49 @@ footer{border-top:1px solid var(--line);padding-block:var(--s-600) var(--s-400)}
     });
   });
   function selectPrev(b){ var el=b.previousElementSibling; if(!el) return; var r=document.createRange(); r.selectNodeContents(el); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+
+  /* Conteúdo gerido no backoffice (Supabase): imóveis e testemunhos */
+  var SB_URL = 'https://sateojwfeoxreqxjwugn.supabase.co', SB_KEY = 'sb_publishable_NSB3YsiqR5RsAgxKMGnVfg_Nr1O5Wr5';
+  var WISE = 'https://www.wise.pt/agentes/ricardo-sousa/76';
+  function sbGet(path){ return fetch(SB_URL+'/rest/v1/'+path, {headers:{apikey:SB_KEY}}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }); }
+  function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+  var ICON_PHOTO='<svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><rect x="32" y="48" width="192" height="160" rx="8"/><path d="M32 176l56-56 48 48 32-32 56 56"/><circle cx="164" cy="92" r="14"/></svg>';
+  var ICON_PIN='<svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16"><path d="M128 232s80-64 80-128a80 80 0 0 0-160 0c0 64 80 128 80 128Z"/><circle cx="128" cy="104" r="28"/></svg>';
+  var ICON_ARROW='<svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"><path d="M40 128h176M144 56l72 72-72 72"/></svg>';
+  function eur(n){ return n==null ? 'Preço sob consulta' : new Intl.NumberFormat('pt-PT',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n); }
+  function safeUrl(u){ return /^https?:\/\//i.test(u||'') ? u : WISE; }
+  function renderProps(list){
+    var box=document.getElementById('props'), empty=document.getElementById('propsEmpty');
+    box.textContent='';
+    if(!list.length){ empty.hidden=false; return; }
+    empty.hidden=true;
+    list.forEach(function(p){
+      var a=el('article','prop');
+      var ph=el('div','photo');
+      if(p.foto_path){ ph.className='photo has-img'; var im=document.createElement('img'); im.loading='lazy'; im.alt=p.titulo; im.src=SB_URL+'/storage/v1/object/public/imoveis/'+encodeURIComponent(p.foto_path); ph.appendChild(im); }
+      else { ph.innerHTML=ICON_PHOTO; }
+      var body=el('div','body');
+      var tags=el('div','tags'); tags.appendChild(el('span','pill',p.tipo)); tags.appendChild(el('span','caption-5 muted',p.operacao));
+      var loc=el('span','loc caption-2'); loc.innerHTML=ICON_PIN; loc.appendChild(document.createTextNode(p.localidade));
+      var more=el('a','more','Ver imóvel '); more.href=safeUrl(p.url); more.target='_blank'; more.rel='noopener'; more.insertAdjacentHTML('beforeend',ICON_ARROW);
+      body.appendChild(tags); body.appendChild(el('h3','title-2',p.titulo)); body.appendChild(loc); body.appendChild(el('span','price',eur(p.preco))); body.appendChild(more);
+      a.appendChild(ph); a.appendChild(body); box.appendChild(a);
+    });
+  }
+  function renderQuotes(list){
+    var box=document.getElementById('quotes'); box.textContent='';
+    if(!list.length){ box.hidden=true; return; }
+    list.forEach(function(t){
+      var q=el('article','quote'); var m=el('span','mark','\u201C'); m.setAttribute('aria-hidden','true');
+      var who=el('span','title-4', t.nome + (t.localidade ? ', '+t.localidade : ''));
+      q.appendChild(m); q.appendChild(el('p','body-3',t.texto)); q.appendChild(who); box.appendChild(q);
+    });
+    box.hidden=false;
+  }
+  sbGet('imoveis?select=*&ativo=eq.true&order=ordem.asc,created_at.desc').then(renderProps).catch(function(){
+    document.getElementById('propsEmpty').hidden=false;
+  });
+  sbGet('testemunhos?select=*&ativo=eq.true&order=ordem.asc,created_at.desc').then(renderQuotes).catch(function(){});
 
   /* Form */
   var WEBHOOK_URL = 'https://services.leadconnectorhq.com/hooks/AYtMmCPuyo516SC09atm/webhook-trigger/facd867d-c0a1-4ca7-89af-2b495451982c';
