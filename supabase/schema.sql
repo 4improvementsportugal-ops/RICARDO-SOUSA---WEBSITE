@@ -82,10 +82,10 @@ create policy "admin apaga fotos" on storage.objects for delete to authenticated
 
 -- ========== Dados iniciais ==========
 insert into public.imoveis (titulo, tipo, operacao, localidade, preco, url, ordem) values
- ('Quinta com moradia T7, Santo Amaro, Midões', 'Quinta',  'Venda', 'Tábua, Coimbra',               575000, 'https://www.wise.pt/agentes/ricardo-sousa/76', 1),
- ('Moradia em Sandomil, Seia',                  'Moradia', 'Venda', 'Seia, Guarda',                 350000, 'https://www.wise.pt/agentes/ricardo-sousa/76', 2),
- ('Moradia em remodelação, Nogueira do Cravo',  'Moradia', 'Venda', 'Oliveira do Hospital, Coimbra', 248500, 'https://www.wise.pt/agentes/ricardo-sousa/76', 3),
- ('Moradia em Oliveira do Hospital',            'Moradia', 'Venda', 'Oliveira do Hospital, Coimbra', 165000, 'https://www.wise.pt/agentes/ricardo-sousa/76', 4);
+ ('Quinta com moradia T7, Santo Amaro, Midões', 'Quinta',  'Venda', 'Tábua, Coimbra',               575000, 'https://wise.pt/consultor/ricardo-sousa', 1),
+ ('Moradia em Sandomil, Seia',                  'Moradia', 'Venda', 'Seia, Guarda',                 350000, 'https://wise.pt/consultor/ricardo-sousa', 2),
+ ('Moradia em remodelação, Nogueira do Cravo',  'Moradia', 'Venda', 'Oliveira do Hospital, Coimbra', 248500, 'https://wise.pt/consultor/ricardo-sousa', 3),
+ ('Moradia em Oliveira do Hospital',            'Moradia', 'Venda', 'Oliveira do Hospital, Coimbra', 165000, 'https://wise.pt/consultor/ricardo-sousa', 4);
 
 -- Email com permissão de admin (em minúsculas). Tem de ser o mesmo do utilizador criado em Authentication → Users.
 insert into public.admins (email) values ('ricardosousa@wise.pt');
