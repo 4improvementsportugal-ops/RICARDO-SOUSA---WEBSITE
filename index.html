@@ -681,7 +681,7 @@ footer{border-top:1px solid var(--line);padding-block:var(--s-600) var(--s-400)}
   function selectPrev(b){ var el=b.previousElementSibling; if(!el) return; var r=document.createRange(); r.selectNodeContents(el); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
 
   /* Conteúdo gerido no backoffice (Supabase): imóveis e testemunhos */
-  var SB_URL = 'https://sateojwfeoxreqxjwugn.supabase.co', SB_KEY = 'sb_publishable_NSB3YsiqR5RsAgxKMGnVfg_Nr1O5Wr5';
+  var SB_URL = 'https://opxkerppazntcvicmdbz.supabase.co', SB_KEY = 'sb_publishable_uiSi7IOpiTtbw8uriExQnA_fglQgDTp';
   var WISE = 'https://www.wise.pt/agentes/ricardo-sousa/76';
   function sbGet(path){ return fetch(SB_URL+'/rest/v1/'+path, {headers:{apikey:SB_KEY}}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }); }
   function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
