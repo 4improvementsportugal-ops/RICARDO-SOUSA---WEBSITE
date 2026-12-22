@@ -5,11 +5,17 @@ Landing page estática (HTML, CSS e JS num único ficheiro) do consultor imobili
 ## Estrutura
 
 ```
-index.html          página principal
+index.html          página principal (CSS e JS embutidos)
 404.html            página de erro (GitHub Pages usa este ficheiro automaticamente)
+robots.txt          regras para motores de busca + ligação ao sitemap
+sitemap.xml         mapa do site
+CNAME               domínio próprio (ricardosousarealestate.com)
 assets/
-  ricardo.png       foto do consultor
-  wise-logo-dark.png / wise-logo-white.png / wise-logo-gold.png
+  ricardo.png           foto do consultor (também usada no og:image)
+  wise-logo-nav.png     logo da barra de navegação
+  wise-logo-card.webp   logo do cartão do consultor e do rodapé
+  favicon.png           favicon e apple-touch-icon
+  wise-logo-dark/white/gold.png   variantes do logo (a dark é usada no 404.html)
 ```
 
 Sem build, sem dependências. A única ligação externa é a fonte Manrope via Google Fonts.
@@ -24,11 +30,10 @@ Sem build, sem dependências. A única ligação externa é a fonte Manrope via 
 
 - `{{testemunho de cliente 1..3}}` e `{{nome, localidade}}` — secção de prova social
 - `{{foto do imóvel}}` — 4 cartões de imóveis (substituir o bloco `.photo` por `<img>`)
-- `{{AMI}}` — licença no rodapé
 
-## Ligar o formulário ao GoHighLevel
+## Formulário (GoHighLevel)
 
-No `index.html`, procurar o comentário `Integração: aqui liga ao webhook do GoHighLevel` dentro do handler `submit`. Substituir o `setTimeout` por um `fetch` POST para o webhook do GHL com os campos `nome`, `telemovel`, `email`, `localidade`, `tipo` e `mensagem`, e só depois mostrar o bloco `#success`.
+O formulário envia um POST em JSON para o webhook do GoHighLevel (constante `WEBHOOK_URL` no `index.html`) com os campos `nome`, `telemovel`, `email`, `localidade`, `tipo`, `mensagem` e `origem`. O bloco de sucesso só aparece se o webhook responder com sucesso; caso contrário mostra uma mensagem de erro com o WhatsApp como alternativa.
 
 ## Links legais
 
