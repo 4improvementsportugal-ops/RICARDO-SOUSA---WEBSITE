@@ -598,6 +598,23 @@ footer{border-top:1px solid var(--line);padding-block:var(--s-600) var(--s-400)}
   </div>
 </footer>
 
+<script>
+/* Origem do anúncio (Meta): lê ad_id, adset_id, campaign_id e utm_* do endereço e guarda-os durante a visita,
+   para seguirem no webhook. Parâmetros de URL no anúncio: ad_id={{ad.id}}&adset_id={{adset.id}}&campaign_id={{campaign.id}} */
+window.ORIGEM_ANUNCIO = (function(){
+  var CHAVES = ['ad_id','adset_id','campaign_id','utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
+  var guardado = {}, novo = {}, veio = false, r = {};
+  try { guardado = JSON.parse(sessionStorage.getItem('origem_anuncio') || '{}') || {}; } catch(e){}
+  try {
+    var q = new URLSearchParams(window.location.search);
+    CHAVES.forEach(function(k){ var v = (q.get(k) || '').trim().slice(0,200); if (v && v.indexOf('{{') < 0){ novo[k] = v; veio = true; } });
+  } catch(e){}
+  if (veio){ guardado = novo; try { sessionStorage.setItem('origem_anuncio', JSON.stringify(novo)); } catch(e){} }
+  CHAVES.forEach(function(k){ r[k] = String(guardado[k] || ''); });
+  if (!r.ad_id && /^\d{15,20}$/.test(r.utm_content)) r.ad_id = r.utm_content;
+  return r;
+})();
+</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"RealEstateAgent","name":"Ricardo Sousa · Wise Real Estate Oliveira do Hospital","url":"https://ricardosousarealestate.com/","image":"https://ricardosousarealestate.com/assets/ricardo.png","telephone":"+351910704831","email":"ricardosousa@wise.pt","description":"Consultor imobiliário em Oliveira do Hospital. Venda, compra e arrendamento com acompanhamento pessoal.","address":{"@type":"PostalAddress","streetAddress":"Rua Dr. Francisco Sá Carneiro, nº 4 R/C","postalCode":"3400-059","addressLocality":"Oliveira do Hospital","addressCountry":"PT"},"areaServed":["Oliveira do Hospital","Tábua","Arganil","Seia","Coimbra"],"sameAs":["https://www.instagram.com/ricardosousa_wiserealestateoh/","https://wise.pt/consultor/ricardo-sousa"]}
 </script>
@@ -761,7 +778,8 @@ footer{border-top:1px solid var(--line);padding-block:var(--s-600) var(--s-400)}
       localidade: document.getElementById('loc').value.trim(),
       tipo: document.getElementById('tipo').value,
       mensagem: document.getElementById('msg').value.trim(),
-      origem: location.hostname || 'ricardosousarealestate.com'
+      origem: location.hostname || 'ricardosousarealestate.com',
+      ad_id: ORIGEM_ANUNCIO.ad_id, adset_id: ORIGEM_ANUNCIO.adset_id, campaign_id: ORIGEM_ANUNCIO.campaign_id, utm_source: ORIGEM_ANUNCIO.utm_source, utm_medium: ORIGEM_ANUNCIO.utm_medium, utm_campaign: ORIGEM_ANUNCIO.utm_campaign, utm_content: ORIGEM_ANUNCIO.utm_content, utm_term: ORIGEM_ANUNCIO.utm_term
     };
     fetch(WEBHOOK_URL, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) })
       .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); })
